@@ -5,10 +5,6 @@ const nextConfig = {
   typescript: {
     ignoreBuildErrors: true,
   },
-  reactCompiler: true,
-  experimental: {
-    turbopackRustReactCompiler: true,
-  },
 };
 
 module.exports = nextConfig;

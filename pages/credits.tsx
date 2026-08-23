@@ -30,6 +30,7 @@ const CREDITS_LIST: [string, string[]][] = [
       "DeltaFiend",
       "Entropy",
       "GabyMogaX",
+      "Gyaruko",
       "Jack",
       "KayThree",
       "kiwami",

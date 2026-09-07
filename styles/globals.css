@@ -125,10 +125,6 @@ label {
   margin-left: 16px;
 }
 
-td {
-  height: 1px;
-}
-
 td > * {
   height: 100%;
 }

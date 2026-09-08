@@ -122,6 +122,12 @@ fn zip_entries(mut entries: Vec<(String, Vec<u8>)>) -> ZipResult<Vec<u8>> {
         let file_options = ZipFileOptions::default();
 
         for (path, bytes) in entries {
+            // skip hidden files
+            // this should strip out .vscode folders and files in the __MACOSX folder
+            if path.split("/").any(is_hidden_file) {
+                continue;
+            }
+
             let _ = zip_writer.start_file(path, file_options);
             let _ = zip_writer.write_all(&bytes);
         }
@@ -164,4 +170,8 @@ fn clean_path(path_str: &str) -> String {
         .to_str()
         .unwrap_or_default()
         .to_string()
+}
+
+fn is_hidden_file(file_name: &str) -> bool {
+    file_name.starts_with('.')
 }

@@ -27,6 +27,7 @@ const CREDITS_LIST: [string, string[]][] = [
     "Testers",
     [
       "Astrayisso",
+      "CosmicPixel",
       "DeltaFiend",
       "Entropy",
       "GabyMogaX",
@@ -35,6 +36,7 @@ const CREDITS_LIST: [string, string[]][] = [
       "KayThree",
       "kiwami",
       "Kyqurikan",
+      "Lizz",
       "PlayerZero",
       "Region Locking",
       "Sefaia",

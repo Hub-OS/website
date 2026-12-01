@@ -252,6 +252,10 @@ export default function ModPage({ meta, uploader, canEdit }: Props) {
                 [styles.disabled_link]: deleting,
               })}
               onClick={async () => {
+                if (!confirm(`Delete ${name}?`)) {
+                  return;
+                }
+
                 setDeleting(true);
 
                 try {

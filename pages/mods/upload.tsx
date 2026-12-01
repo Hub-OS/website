@@ -6,6 +6,7 @@ import { PackageMeta, parsePackageMeta } from "@/util/package-meta";
 import { Result, Ok, Err } from "@/util/result";
 import { requestVoid } from "@/util/request";
 import Head from "next/head";
+import Link from "next/link";
 
 let wasmInitiated = false;
 let startedInit = false;
@@ -118,15 +119,20 @@ export default function Upload() {
         <div className={styles.upload_controls}>
           <span>Upload Log:</span>
 
+          <Link className={styles.upload} href="/mods/ai-policy">
+            AI POLICY
+          </Link>
+
           <label>
             <input
               type="checkbox"
               checked={hideNewUploads}
               onChange={(e) => setHideNewUploads(e.target.checked)}
             />
-            Upload Hidden
+            Hide Uploads
           </label>
         </div>
+
         <ul>
           {log.map(({ packageMeta, url }, i) => (
             <li key={i}>

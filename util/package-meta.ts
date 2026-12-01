@@ -115,6 +115,7 @@ const PackageMetaValidator = z.object({
   creation_date: z.date().optional(),
   updated_date: z.date().optional(),
   hidden: z.boolean().optional(),
+  contains_ai_generated_code: z.boolean().optional(),
   hash: z.string().optional(),
 });
 

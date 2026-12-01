@@ -159,10 +159,55 @@ function MetaField({
   );
 }
 
+function PatchAction({
+  children,
+  encodedId,
+  patch,
+  onSuccess,
+  asAdmin,
+}: {
+  encodedId: string;
+  patch: Partial<PackageMeta>;
+  onSuccess: () => void;
+  asAdmin: boolean;
+} & React.PropsWithChildren) {
+  const [toggling, setTogglingHidden] = useState(false);
+
+  return (
+    <a
+      className={classNames({
+        [styles.disabled_link]: toggling,
+        ["admin-link"]: asAdmin,
+      })}
+      onClick={async () => {
+        setTogglingHidden(true);
+
+        try {
+          const response = await fetch(`/api/mods/${encodedId}/meta`, {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(patch),
+          });
+
+          if (response.ok) {
+            onSuccess();
+          }
+        } finally {
+          setTogglingHidden(false);
+        }
+      }}
+    >
+      {children}
+    </a>
+  );
+}
+
 export default function ModPage({ meta, uploader, canEdit }: Props) {
   const [hashText, setHashText] = useState("COPY HASH");
   const [hidden, setHidden] = useState(meta?.hidden);
-  const [togglingHidden, setTogglingHidden] = useState(false);
+  const [containsGeneratedCode, setContainsGeneratedCode] = useState(
+    meta?.contains_ai_generated_code,
+  );
   const [deleting, setDeleting] = useState(false);
   const [updatedDate, setUpdatedDate] = useState<string | undefined>(undefined);
   const [uploadDate, setUploadDate] = useState<string | undefined>(undefined);
@@ -220,32 +265,27 @@ export default function ModPage({ meta, uploader, canEdit }: Props) {
 
         <div className={styles.owner_controls}>
           {(canEdit || isAdmin) && (
-            <a
-              className={classNames({
-                [styles.disabled_link]: togglingHidden,
-                ["admin-link"]: !canEdit,
-              })}
-              onClick={async () => {
-                setTogglingHidden(true);
-
-                try {
-                  const response = await fetch(`/api/mods/${encodedId}/meta`, {
-                    method: "PATCH",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ hidden: !hidden }),
-                  });
-
-                  if (response.ok) {
-                    setHidden(!hidden);
-                  }
-                } finally {
-                  setTogglingHidden(false);
-                }
-              }}
+            <PatchAction
+              asAdmin={!canEdit}
+              encodedId={encodedId}
+              patch={{ hidden: !hidden }}
+              onSuccess={() => setHidden(!hidden)}
             >
               {hidden ? "PUBLISH" : "UNLIST"}
-            </a>
+            </PatchAction>
           )}
+
+          {(canEdit || isAdmin) && (
+            <PatchAction
+              asAdmin={!canEdit}
+              encodedId={encodedId}
+              patch={{ contains_ai_generated_code: !containsGeneratedCode }}
+              onSuccess={() => setContainsGeneratedCode(!containsGeneratedCode)}
+            >
+              {containsGeneratedCode ? "REMOVE AI" : "DISCLOSE AI"}
+            </PatchAction>
+          )}
+
           {canEdit && (
             <a
               className={classNames({
@@ -283,6 +323,14 @@ export default function ModPage({ meta, uploader, canEdit }: Props) {
           {description && <div>{description}</div>}
 
           {meta.package.recipes && <RecipeList meta={meta} />}
+
+          {containsGeneratedCode && (
+            <>
+              <div>--- AI Generated Content Disclosure ---</div>
+
+              <div>This mod contains AI generated code.</div>
+            </>
+          )}
         </div>
       </div>
 

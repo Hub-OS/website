@@ -139,7 +139,7 @@ async function handlePost(
   res.status(200).send(meta);
 }
 
-const patchWhitelist = ["hidden"];
+const patchWhitelist = ["hidden", "contains_ai_generated_code"];
 
 async function handlePatch(req: NextApiRequest, res: NextApiResponse) {
   const account = await getAccount(req, res);

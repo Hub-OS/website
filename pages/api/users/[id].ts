@@ -1,10 +1,13 @@
 import db from "@/storage/db";
-import { PublicAccountData } from "@/util/public-account-data";
+import {
+  intoPublicAccount,
+  PublicAccountData,
+} from "@/util/public-account-data";
 import { NextApiRequest, NextApiResponse } from "next";
 
 export default async function handler(
   req: NextApiRequest,
-  res: NextApiResponse<PublicAccountData | undefined>
+  res: NextApiResponse<PublicAccountData | undefined>,
 ) {
   if (req.method != "GET") {
     res.status(400).send(undefined);
@@ -19,9 +22,5 @@ export default async function handler(
     return;
   }
 
-  res.status(200).json({
-    id: account.id,
-    username: account.username,
-    avatar: account.avatar,
-  });
+  res.status(200).json(intoPublicAccount(account));
 }

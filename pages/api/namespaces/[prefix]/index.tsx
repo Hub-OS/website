@@ -5,7 +5,7 @@ import { MemberUpdates, Namespace, SYMBOL_REGEX } from "@/util/namespace";
 
 export default async function handler(
   req: NextApiRequest,
-  res: NextApiResponse
+  res: NextApiResponse,
 ) {
   const prefix = req.query.prefix;
 
@@ -41,7 +41,7 @@ async function handleGet(res: NextApiResponse, prefix: string) {
 async function handlePost(
   req: NextApiRequest,
   res: NextApiResponse,
-  prefix: string
+  prefix: string,
 ) {
   const account = await getAccount(req, res);
 
@@ -77,7 +77,7 @@ async function handlePost(
 async function handlePatch(
   req: NextApiRequest,
   res: NextApiResponse,
-  prefix: string
+  prefix: string,
 ) {
   const account = await getAccount(req, res);
 
@@ -94,10 +94,10 @@ async function handlePatch(
   }
 
   const member = namespace.members.find((member) =>
-    db.compareIds(member.id, account.id)
+    db.compareIds(member.id, account.id),
   );
 
-  if (member?.role != "admin" && !account.admin) {
+  if (member?.role != "admin" && !(account.admin || account.moderator)) {
     res.status(403).send("Not a namespace admin");
     return;
   }
@@ -113,7 +113,7 @@ async function handlePatch(
 async function handleDelete(
   req: NextApiRequest,
   res: NextApiResponse,
-  prefix: string
+  prefix: string,
 ) {
   const account = await getAccount(req, res);
 
@@ -130,10 +130,10 @@ async function handleDelete(
   }
 
   const member = namespace.members.find((member) =>
-    db.compareIds(member.id, account.id)
+    db.compareIds(member.id, account.id),
   );
 
-  if (member?.role != "admin" && !account.admin) {
+  if (member?.role != "admin" && !(account.admin || account.moderator)) {
     res.status(403).send("Not a namespace admin");
     return;
   }

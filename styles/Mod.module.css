@@ -9,11 +9,6 @@
   gap: 16px;
 }
 
-.disabled_link {
-  pointer-events: none;
-  opacity: 0.8;
-}
-
 .preview {
   width: 200px;
   height: 200px;

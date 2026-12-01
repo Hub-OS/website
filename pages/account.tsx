@@ -63,17 +63,21 @@ export default function Account() {
                 View Profile
               </Link>
             </li>
+
             <li>
               <Link href="/namespaces">View Namespaces</Link>
             </li>
+
             <li>
               <Link href={`/mods?uploader=${account.id}`}>
                 View Published Mods
               </Link>
             </li>
+
             <li>
               <Link href="/mods/upload">Upload New Mods</Link>
             </li>
+
             <li>
               <a
                 onClick={async () => {

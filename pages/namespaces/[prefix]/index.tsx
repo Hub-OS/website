@@ -41,7 +41,8 @@ export default function NamespacePage({
   const id = context.account?.id;
   const isNamespaceAdmin =
     namespace.members.find((member) => member.id == id)?.role == "admin" ||
-    context.account?.admin;
+    context.account?.admin ||
+    context.account?.moderator;
 
   const inviteMember = async () => {
     if (!invitingName) {
@@ -50,7 +51,7 @@ export default function NamespacePage({
     }
 
     const accountResult = await requestJSON(
-      "/api/users/by-name/" + encodeURIComponent(invitingName)
+      "/api/users/by-name/" + encodeURIComponent(invitingName),
     );
 
     if (!accountResult.ok) {
@@ -68,7 +69,7 @@ export default function NamespacePage({
     const encodedPrefix = encodeURIComponent(namespace.prefix);
     const result = await requestVoid(
       `/api/namespaces/${encodedPrefix}/invite?id=${account.id}`,
-      { method: "POST" }
+      { method: "POST" },
     );
 
     if (!result.ok) {
@@ -120,7 +121,7 @@ export default function NamespacePage({
     const encodedPrefix = encodeURIComponent(namespace.prefix);
     const result = await requestVoid(
       `/api/namespaces/${encodedPrefix}/members?id=${member.id}`,
-      { method: "DELETE" }
+      { method: "DELETE" },
     );
 
     if (!result.ok) {
@@ -145,7 +146,7 @@ export default function NamespacePage({
     const encodedPrefix = encodeURIComponent(namespace.prefix);
     const result = await requestVoid(
       `/api/namespaces/${encodedPrefix}/members?id=${member.id}&role=${role}`,
-      { method: "PATCH" }
+      { method: "PATCH" },
     );
 
     if (!result.ok) {
@@ -177,7 +178,7 @@ export default function NamespacePage({
   const registerNamespace = async function () {
     const encodedPrefix = encodeURIComponent(namespace.prefix);
     const result = await requestVoid(
-      `/api/namespaces/${encodedPrefix}/register`
+      `/api/namespaces/${encodedPrefix}/register`,
     );
 
     if (!result.ok) {
@@ -299,7 +300,7 @@ export async function getServerSideProps(context: NextPageContext) {
 
   const host = process.env.NEXT_PUBLIC_HOST!;
   const namespaceResult = await requestJSON(
-    `${host}/api/namespaces/${encodedPrefix}`
+    `${host}/api/namespaces/${encodedPrefix}`,
   );
 
   if (!namespaceResult.ok) {

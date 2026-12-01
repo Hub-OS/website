@@ -3,6 +3,7 @@ export type AccountIdNameMap = { [id: string]: string };
 export type Account = {
   id?: unknown;
   admin?: boolean;
+  moderator?: boolean;
   banned?: boolean;
   username: string;
   normalized_username: string;

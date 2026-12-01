@@ -6,7 +6,7 @@ import { Ok, Result } from "@/util/result";
 const host = process.env.NEXT_PUBLIC_HOST!;
 
 export async function requestUser(
-  id: string
+  id: string,
 ): Promise<Result<PublicAccountData | null, string>> {
   if (!id) {
     return Ok(null);
@@ -18,7 +18,7 @@ export async function requestUser(
 }
 
 export async function requestMemberOrInvitedNamespaces(
-  id_or_init: string | RequestInit
+  id_or_init: string | RequestInit,
 ): Promise<Result<Namespace[], string>> {
   let uri = host + "/api/namespaces/member-or-invited";
   let init;
@@ -34,9 +34,21 @@ export async function requestMemberOrInvitedNamespaces(
 
 export async function setBan(
   id: string,
-  ban: boolean
+  ban: boolean,
 ): Promise<Result<PublicAccountData, string>> {
   return (await requestJSON(
-    "/api/admin/set-ban?ban=" + ban + "&id=" + encodeURIComponent(id)
+    "/api/admin/set-ban?ban=" + ban + "&id=" + encodeURIComponent(id),
+  )) as Result<PublicAccountData, string>;
+}
+
+export async function setModerator(
+  id: string,
+  moderator: boolean,
+): Promise<Result<PublicAccountData, string>> {
+  return (await requestJSON(
+    "/api/admin/set-moderator?status=" +
+      moderator +
+      "&id=" +
+      encodeURIComponent(id),
   )) as Result<PublicAccountData, string>;
 }

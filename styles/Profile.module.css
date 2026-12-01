@@ -3,3 +3,9 @@
   flex-direction: row;
   justify-content: space-between;
 }
+
+.actions {
+  margin-left: auto;
+  display: flex;
+  gap: 16px;
+}

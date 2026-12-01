@@ -176,7 +176,7 @@ function PatchAction({
   return (
     <a
       className={classNames({
-        [styles.disabled_link]: toggling,
+        ["disabled_link"]: toggling,
         ["admin-link"]: asAdmin,
       })}
       onClick={async () => {
@@ -238,7 +238,8 @@ export default function ModPage({ meta, uploader, canEdit }: Props) {
   const description = meta.package.long_description || meta.package.description;
   const name = meta.package.long_name || meta.package.name;
 
-  const isAdmin = context.account?.admin;
+  const isAdmin = context.account?.admin ?? false;
+  const isModerator = isAdmin || (context.account?.moderator ?? false);
 
   return (
     <>
@@ -264,9 +265,9 @@ export default function ModPage({ meta, uploader, canEdit }: Props) {
         </Link>
 
         <div className={styles.owner_controls}>
-          {(canEdit || isAdmin) && (
+          {(canEdit || isModerator) && (
             <PatchAction
-              asAdmin={!canEdit}
+              asAdmin={isModerator}
               encodedId={encodedId}
               patch={{ hidden: !hidden }}
               onSuccess={() => setHidden(!hidden)}
@@ -275,9 +276,9 @@ export default function ModPage({ meta, uploader, canEdit }: Props) {
             </PatchAction>
           )}
 
-          {(canEdit || isAdmin) && (
+          {(canEdit || isModerator) && (
             <PatchAction
-              asAdmin={!canEdit}
+              asAdmin={isModerator}
               encodedId={encodedId}
               patch={{ contains_ai_generated_code: !containsGeneratedCode }}
               onSuccess={() => setContainsGeneratedCode(!containsGeneratedCode)}
@@ -286,10 +287,11 @@ export default function ModPage({ meta, uploader, canEdit }: Props) {
             </PatchAction>
           )}
 
-          {canEdit && (
+          {(canEdit || isAdmin) && (
             <a
               className={classNames({
-                [styles.disabled_link]: deleting,
+                ["disabled_link"]: deleting,
+                ["admin-link"]: isAdmin,
               })}
               onClick={async () => {
                 if (!confirm(`Delete ${name}?`)) {

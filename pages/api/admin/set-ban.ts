@@ -8,12 +8,12 @@ import { getAccount } from "../users/me";
 
 export default async function handler(
   req: NextApiRequest,
-  res: NextApiResponse<PublicAccountData | string>
+  res: NextApiResponse<PublicAccountData | string>,
 ) {
   const account = await getAccount(req, res);
 
-  if (!account || !account.admin) {
-    res.status(403).send("Not an admin");
+  if (!account || !(account.admin || account.moderator)) {
+    res.status(403).send("Not a moderator");
     return;
   }
 

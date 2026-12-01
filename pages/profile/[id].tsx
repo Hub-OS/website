@@ -7,21 +7,49 @@ import {
   requestMemberOrInvitedNamespaces,
   requestUser,
   setBan,
+  setModerator,
 } from "@/client/api";
 import { Namespace } from "@/util/namespace";
 import { NamespaceLink } from "@/components/namespace-link";
 import styles from "@/styles/Profile.module.css";
 import { useEffect, useState } from "react";
+import classNames from "classnames";
 
 type Props = {
   user: PublicAccountData | null;
   namespaces: Namespace[];
 };
 
+function AdminButton({
+  onClick,
+  children,
+}: { onClick: () => Promise<void> } & React.PropsWithChildren) {
+  const [toggling, setToggling] = useState(() => false);
+
+  return (
+    <a
+      className={classNames({
+        "admin-link": true,
+        disabled_link: toggling,
+      })}
+      onClick={async () => {
+        setToggling(true);
+
+        try {
+          await onClick();
+        } finally {
+          setToggling(false);
+        }
+      }}
+    >
+      {children}
+    </a>
+  );
+}
+
 export default function Profile(props: Props) {
   const context = useAppContext();
   const [user, setUser] = useState(() => props.user);
-  const [updatingBan, setUpdatingBan] = useState(() => false);
 
   useEffect(() => {
     setUser(props.user);
@@ -31,12 +59,8 @@ export default function Profile(props: Props) {
     return "No account found";
   }
 
-  let banText = updatingBan ? "BANNING" : "BAN";
-
-  if (user.banned) {
-    // unban
-    banText = "UN" + banText;
-  }
+  const isAdmin = context.account?.admin ?? false;
+  const isModerator = isAdmin || (context.account?.moderator ?? false);
 
   return (
     <>
@@ -47,25 +71,44 @@ export default function Profile(props: Props) {
       <div className={styles.name_bar}>
         <div>{user.username}</div>
 
-        {context.account?.admin && (
-          <a
-            className="admin-link"
-            onClick={async () => {
-              setUpdatingBan(true);
-              const response = await setBan(user.id as string, !user.banned);
-              setUpdatingBan(false);
+        <div className={styles.actions}>
+          {isAdmin && !user.admin && (
+            <AdminButton
+              onClick={async () => {
+                const response = await setModerator(
+                  user.id as string,
+                  !user.moderator,
+                );
 
-              if (response.ok) {
-                setUser(response.value);
-              } else {
-                // todo: display
-                console.error(response.error);
-              }
-            }}
-          >
-            {banText}
-          </a>
-        )}
+                if (response.ok) {
+                  setUser(response.value);
+                } else {
+                  // todo: display
+                  console.error(response.error);
+                }
+              }}
+            >
+              {user.moderator ? "DEMOTE" : "PROMOTE"}
+            </AdminButton>
+          )}
+
+          {isModerator && (
+            <AdminButton
+              onClick={async () => {
+                const response = await setBan(user.id as string, !user.banned);
+
+                if (response.ok) {
+                  setUser(response.value);
+                } else {
+                  // todo: display
+                  console.error(response.error);
+                }
+              }}
+            >
+              {user.banned ? "UNBAN" : "BAN"}
+            </AdminButton>
+          )}
+        </div>
       </div>
 
       <br />
@@ -112,7 +155,7 @@ export async function getServerSideProps(context: NextPageContext) {
   if (namespaces.ok) {
     props.namespaces = namespaces.value.filter(
       (namespace) =>
-        namespace.members.find((member) => member.id == id)?.role != "invited"
+        namespace.members.find((member) => member.id == id)?.role != "invited",
     );
   }
 

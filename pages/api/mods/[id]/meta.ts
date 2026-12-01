@@ -181,7 +181,10 @@ async function handlePatch(req: NextApiRequest, res: NextApiResponse) {
   }
 
   // verify permission
-  if (!account.admin && !(await hasEditPermission(db, meta, account.id))) {
+  if (
+    !(account.admin || account.moderator) &&
+    !(await hasEditPermission(db, meta, account.id))
+  ) {
     res.status(403).send(undefined);
     return;
   }

@@ -5,7 +5,7 @@ import { MemberUpdates, Role } from "@/util/namespace";
 
 export default async function handler(
   req: NextApiRequest,
-  res: NextApiResponse
+  res: NextApiResponse,
 ) {
   const prefix = req.query.prefix;
 
@@ -35,7 +35,7 @@ export default async function handler(
   };
 
   const member = namespace.members.find((member) =>
-    db.compareIds(member.id, account.id)
+    db.compareIds(member.id, account.id),
   );
 
   if (!member) {
@@ -45,7 +45,7 @@ export default async function handler(
 
   switch (req.method) {
     case "POST": {
-      if (member?.role != "admin" && !account.admin) {
+      if (member?.role != "admin" && !(account.admin || account.moderator)) {
         res.status(403).send("Not a namespace admin");
         return;
       }

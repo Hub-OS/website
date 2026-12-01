@@ -138,6 +138,27 @@ function RecipeList({ meta }: { meta: PackageMeta }) {
   );
 }
 
+function MetaField({
+  label,
+  content,
+}: {
+  label: string;
+  content: React.ReactNode | React.ReactNode[];
+}) {
+  return (
+    <div>
+      {label}:
+      <ul>
+        {Array.isArray(content) ? (
+          content.map((row, i) => <li key={i}>{row}</li>)
+        ) : (
+          <li>{content}</li>
+        )}
+      </ul>
+    </div>
+  );
+}
+
 export default function ModPage({ meta, uploader, canEdit }: Props) {
   const [hashText, setHashText] = useState("COPY HASH");
   const [hidden, setHidden] = useState(meta?.hidden);
@@ -278,52 +299,29 @@ export default function ModPage({ meta, uploader, canEdit }: Props) {
         )}
 
         {uploadDate != undefined && (
-          <div>
-            Upload Date:
-            <ul>
-              <li>{uploadDate}</li>
-            </ul>
-          </div>
+          <MetaField label="Upload Date" content={uploadDate} />
         )}
 
         {updatedDate != undefined && (
-          <div>
-            Last Update:
-            <ul>
-              <li>{updatedDate}</li>
-            </ul>
-          </div>
+          <MetaField label="Last Update" content={updatedDate} />
         )}
 
-        <div>
-          Package ID:
-          <ul>
-            <li>{meta.package.id}</li>
-          </ul>
-        </div>
+        <MetaField label="Package ID" content={meta.package.id} />
 
         {meta.defines?.characters?.length! > 0 && (
-          <div>
-            Defines:
-            <ul>
-              {meta.defines!.characters!.map(({ id }, i) => (
-                <li key={i}>{id}</li>
-              ))}
-            </ul>
-          </div>
+          <MetaField
+            label="Defines"
+            content={meta.defines!.characters!.map(({ id }) => id)}
+          />
         )}
 
         {hasDependencies(meta) && (
-          <div>
-            Dependencies:
-            <ul>
-              {dependencies(meta).map((id, i) => (
-                <li key={i}>
-                  <Link href={`/mods/${encodeURIComponent(id)}`}>{id}</Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <MetaField
+            label="Defines"
+            content={dependencies(meta).map((id) => (
+              <Link href={`/mods/${encodeURIComponent(id)}`}>{id}</Link>
+            ))}
+          />
         )}
       </div>
 

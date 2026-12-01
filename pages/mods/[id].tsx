@@ -284,18 +284,14 @@ export default function ModPage({ meta, uploader, canEdit }: Props) {
 
       <div className={styles.meta}>
         {uploader && (
-          <div>
-            Uploader:
-            <ul>
-              <li>
-                <a
-                  href={`/profile/${encodeURIComponent(uploader.id as string)}`}
-                >
-                  {uploader.username}
-                </a>
-              </li>
-            </ul>
-          </div>
+          <MetaField
+            label="Uploader"
+            content={
+              <a href={`/profile/${encodeURIComponent(uploader.id as string)}`}>
+                {uploader.username}
+              </a>
+            }
+          />
         )}
 
         {uploadDate != undefined && (

@@ -247,10 +247,11 @@ async function uploadPackage(
         // special case for tile_states
         previewPath = meta.package.texture_path;
       } else if (
-        meta.package.category == "status" &&
+        (meta.package.category == "element" ||
+          meta.package.category == "status") &&
         meta.package.icon_texture_path
       ) {
-        // special case for statuses
+        // special case for elements and statuses
         previewPath = meta.package.icon_texture_path;
       }
     }

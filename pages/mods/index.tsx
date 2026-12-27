@@ -146,6 +146,7 @@ export default function ModList({ uploader, mods, moreExist }: Props) {
           <option value="resource">Resources</option>
           <option value="pack">Packs</option>
           <option value="library">Libraries</option>
+          <option value="element">Elements</option>
           <option value="status">Statuses</option>
           <option value="tile_state">Tile States</option>
         </select>

@@ -10,6 +10,7 @@ const validCategories = [
   "player",
   "pack",
   "resource",
+  "element",
   "status",
   "tile_state",
 ];
@@ -72,6 +73,11 @@ const PackageMetaValidator = z.object({
     // players and cards
     element: z.string().optional(),
     icon_texture_path: z.string().optional(),
+
+    // elements
+    element_name: z.string(),
+    strengths: z.array(z.string()).optional(),
+    weaknesses: z.array(z.string()).optional(),
 
     // statuses
     flag_name: z.string().optional(),
@@ -159,7 +165,8 @@ export function hasPreviewTexture(meta: PackageMeta): boolean {
   return (
     meta.package.preview_texture_path != undefined ||
     meta.package.category == "tile_state" ||
-    (meta.package.category == "status" &&
+    ((meta.package.category == "element" ||
+      meta.package.category == "status") &&
       meta.package.icon_texture_path != undefined)
   );
 }

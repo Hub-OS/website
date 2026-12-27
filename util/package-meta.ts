@@ -75,7 +75,7 @@ const PackageMetaValidator = z.object({
     icon_texture_path: z.string().optional(),
 
     // elements
-    element_name: z.string(),
+    element_name: z.string().optional(),
     strengths: z.array(z.string()).optional(),
     weaknesses: z.array(z.string()).optional(),
 

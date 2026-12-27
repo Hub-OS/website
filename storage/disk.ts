@@ -467,7 +467,7 @@ export default class Disk implements DB {
     startDate: Date,
   ): Promise<number> {
     return this.data.packages.filter((p) => {
-      return p.creator == id && p.creation_date > startDate;
+      return p.creator == id && p.creation_date! > startDate;
     }).length;
   }
 

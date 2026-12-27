@@ -42,6 +42,7 @@ const CREDITS_LIST: [string, string[]][] = [
       "PlayerZero",
       "Professor Ztar",
       "Region Locking",
+      "SeitanTaisen",
       "Sefaia",
       "TeeJay",
       "Tim (Tchomp)",

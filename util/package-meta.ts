@@ -178,7 +178,7 @@ export async function hasEditPermission(
   meta: PackageMeta,
   accountId: Account["id"],
 ): Promise<boolean> {
-  if (meta.creator && db.compareIds(meta.creator, accountId)) {
+  if (meta.creator != null && db.compareIds(meta.creator, accountId)) {
     // is owner
     return true;
   }

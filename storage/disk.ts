@@ -39,8 +39,8 @@ function loadData(): Data {
     const db = JSON.parse(json) as Data;
 
     for (const meta of db.packages) {
-      meta.creation_date = new Date(meta.creation_date);
-      meta.updated_date = new Date(meta.updated_date);
+      meta.creation_date = new Date(meta.creation_date!);
+      meta.updated_date = new Date(meta.updated_date!);
     }
 
     for (const key in defaultData) {
@@ -76,7 +76,7 @@ export default class Disk implements DB {
   }
 
   stringToId(id: string): unknown {
-    return +id;
+    return id;
   }
 
   idToString(id: unknown): string {
@@ -86,7 +86,7 @@ export default class Disk implements DB {
   async createAccount(account: Account): Promise<unknown> {
     const newAccount = {
       ...account,
-      id: this.data.latest_account,
+      id: String(this.data.latest_account),
     };
 
     this.data.latest_account++;

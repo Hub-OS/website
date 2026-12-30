@@ -36,6 +36,7 @@ const CREDITS_LIST: [string, string[]][] = [
       "Jack",
       "KayThree",
       "kiwami",
+      "Koishi Cafe",
       "Kyqurikan",
       "Lizz",
       "Nova ZXA",
